@@ -1,0 +1,24 @@
+overrides:
+  "JSONStream": "npm:@unabandoned/jsonstream@^1.4.4"
+  buffer: "npm:@unabandoned/buffer@^6.0.9"
+  color-convert: "npm:@unabandoned/color-convert@^3.3.0"
+  escodegen: "npm:@unabandoned/escodegen@^2.2.1"
+  events: "npm:@unabandoned/events@^3.3.8"
+  readable-stream: "npm:@unabandoned/readable-stream@^4.9.0"
+  send: "npm:@unabandoned/send@^2.1.0"
+  serve-static: "npm:@unabandoned/serve-static@^4.0.0"
+
+# Our own packages, pinned to exact versions, so pnpm's one-day wait doesn't hold them back.
+minimumReleaseAgeExclude:
+  - '@unabandoned/buffer@6.0.9'
+  - '@unabandoned/color-convert@3.3.0'
+  - '@unabandoned/escodegen@2.2.1'
+  - '@unabandoned/events@3.3.8'
+  - '@unabandoned/jsonstream@1.4.4'
+  - '@unabandoned/readable-stream@4.9.0'
+  - '@unabandoned/send@2.1.0'
+  - '@unabandoned/serve-static@4.0.0'
+
+allowBuilds:
+  "@nestjs/core": false
+  better-sqlite3: true
