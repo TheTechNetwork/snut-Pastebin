@@ -1,4 +1,7 @@
 overrides:
+  'debug': npm:@unabandoned/debug@^5.0.0
+  'http-errors': npm:@unabandoned/http-errors@^3.0.0
+  'mime-types': npm:@unabandoned/mime-types@^4.0.0
   "JSONStream": "npm:@unabandoned/jsonstream@^1.4.4"
   buffer: "npm:@unabandoned/buffer@^6.0.9"
   color-convert: "npm:@unabandoned/color-convert@^3.3.0"
@@ -19,6 +22,9 @@ minimumReleaseAgeExclude:
   - '@unabandoned/readable-stream@4.9.0'
   - '@unabandoned/send@2.1.0'
   - '@unabandoned/serve-static@4.0.0'
+  - '@unabandoned/debug@5.0.0'
+  - '@unabandoned/http-errors@3.0.0'
+  - '@unabandoned/mime-types@4.0.0'
 
 allowBuilds:
   "@nestjs/core": false
