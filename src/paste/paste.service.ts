@@ -19,7 +19,7 @@ export class PasteService {
   }
 
   findOne(id: string) {
-    return this.pasteRepository.findOne(id);
+    return this.pasteRepository.findOneBy({ id });
   }
 
   remove(id: string): Promise<any> {
