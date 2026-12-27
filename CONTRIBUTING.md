@@ -83,15 +83,15 @@ If this seems like a lot or you aren't able to do all this setup, you might also
 
 If you want to go the usual route and run the project locally, though:
 
-- [Install Node.js > v14](https://nodejs.org/en/download/)
+- [Install Node.js 22.22 or newer](https://nodejs.org/en/download/) and [pnpm](https://pnpm.io/installation)
 - [Fork the project](https://guides.github.com/activities/forking/#fork)
 
 Then in your terminal:
 
 - `git clone your-fork-url`
 - `cd snut`
-- `npm install`
-- `npm run dev`
+- `pnpm install`
+- `pnpm dev`
 
 And you should be ready to go!
 
@@ -212,7 +212,7 @@ PR reviews use [GitHub's own review feature](https://help.github.com/articles/ab
 Some notes:
 
 - You may ask for minor changes ("nitpicks"), but consider whether they are really blockers to merging: try to err on the side of "approve, with comments".
-- _ALL PULL REQUESTS_ should have all checks passing (CI, Github actions). Be sure to have check the linter (npm run lint) is passing, and the application is correctly building.
+- _ALL PULL REQUESTS_ should have all checks passing (CI, Github actions). Be sure to have check the linter (`pnpm lint`) is passing, and the application is correctly building.
 - Please make sure you're familiar with the code or documentation being updated, unless it's a minor change (spellchecking, minor formatting, etc). You may @mention another project member who you think is better suited for the review, but still provide a non-approving review of your own.
 - Be extra kind: people who submit code/doc contributions are putting themselves in a pretty vulnerable position, and have put time and care into what they've done (even if that's not obvious to you!) -- always respond with respect, be understanding, but don't feel like you need to sacrifice your standards for their sake, either. Just don't be a jerk about it?
 

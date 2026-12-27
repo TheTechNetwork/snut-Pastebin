@@ -1,11 +1,11 @@
-> [!WARNING]  
-> Archived and no longer maintained. Please check [Enclosed](https://github.com/CorentinTh/enclosed/) for an up-to-date alternative.
+> [!NOTE]  
+> This is an updated fork. [The original Snut](https://github.com/CorentinTh/snut) is archived, and its author points to [Enclosed](https://github.com/CorentinTh/enclosed/) as the alternative.
 
 # Snut
 
 Another pastebin with a clean and minimalist ui. Made for selfhosting.
 
-Use it online : [snut.thomasset.co](https://snut.thomasset.co/)
+The original is online at [snut.thomasset.co](https://snut.thomasset.co/)
 
 ![screenshot](./.github/screenshot.png)
 
@@ -18,6 +18,22 @@ docker compose up -d --build
 ```
 
 This builds the image from this repository, serves it on port 3000 and keeps the database in `./db`.
+
+### Updating from the original version
+
+- **Back up the database first.** The original never deleted expired pastes from SQLite. This version deletes them within seconds of its first start.
+- `docker-compose.yml` now keeps the database in `./db` instead of `.db`. Stop the old container and move the folder before you start the new one:
+
+  ```shell
+  docker compose down
+  cp -r .db db-backup
+  mv .db db
+  docker compose up -d --build
+  ```
+
+- `THROTTLE_TTL` is in milliseconds. If you set it in seconds, change it.
+- For a Postgres server without SSL, set `DATABASE_SSL=false`.
+- `DB_TYPE` and `DB_PATH`, which the old README named, never worked. The settings are `DATABASE_TYPE` and `DATABASE_PATH`.
 
 ### Configuration
 
