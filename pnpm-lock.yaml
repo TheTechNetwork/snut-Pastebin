@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  debug: npm:@unabandoned/debug@^5.0.0
+  http-errors: npm:@unabandoned/http-errors@^3.0.0
+  mime-types: npm:@unabandoned/mime-types@^4.0.0
   JSONStream: npm:@unabandoned/jsonstream@^1.4.4
   buffer: npm:@unabandoned/buffer@^6.0.9
   color-convert: npm:@unabandoned/color-convert@^3.3.0
@@ -21,22 +24,22 @@ importers:
     dependencies:
       '@nestjs/common':
         specifier: 8.2.4
-        version: 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
+        version: 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       '@nestjs/core':
         specifier: 8.2.4
-        version: 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+        version: 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       '@nestjs/platform-express':
         specifier: 8.2.4
-        version: 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)
+        version: 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)
       '@nestjs/schedule':
         specifier: 1.0.2
-        version: 1.0.2(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)
+        version: 1.0.2(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)
       '@nestjs/throttler':
         specifier: 2.0.0
-        version: 2.0.0(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)
+        version: 2.0.0(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)
       '@nestjs/typeorm':
         specifier: 8.1.4
-        version: 8.1.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)(typeorm@0.3.31(better-sqlite3@13.2.0)(pg@8.7.1)(supports-color@8.1.1)(ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4)))
+        version: 8.1.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)(typeorm@0.3.31(better-sqlite3@13.2.0)(pg@8.7.1)(supports-color@8.1.1)(ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4)))
       better-sqlite3:
         specifier: 13.2.0
         version: 13.2.0
@@ -82,13 +85,13 @@ importers:
     devDependencies:
       '@nestjs/cli':
         specifier: 8.2.8
-        version: 8.2.8(uglify-js@3.19.3)
+        version: 8.2.8
       '@nestjs/schematics':
         specifier: 8.0.5
         version: 8.0.5(chokidar@3.5.3)(typescript@4.5.4)
       '@nestjs/testing':
         specifier: 8.2.4
-        version: 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(@nestjs/platform-express@8.2.4)
+        version: 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(@nestjs/platform-express@8.2.4)
       '@types/compression':
         specifier: 1.7.2
         version: 1.7.2
@@ -145,7 +148,7 @@ importers:
         version: 27.1.2(@babel/core@7.29.21(supports-color@8.1.1))(@types/jest@27.0.2)(babel-jest@27.5.1(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(jest@27.4.5(supports-color@8.1.1)(ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4)))(typescript@4.5.4)
       ts-loader:
         specifier: 9.2.6
-        version: 9.2.6(typescript@4.5.4)(webpack@5.114.4(uglify-js@3.19.3))
+        version: 9.2.6(typescript@4.5.4)(webpack@5.114.4)
       ts-node:
         specifier: 10.4.0
         version: 10.4.0(@types/node@16.11.19)(typescript@4.5.4)
@@ -770,6 +773,15 @@ packages:
     resolution: {integrity: sha512-ZAtcKhNTdvynGJGUYEAaR6XQyVhNYGLyBRt5lhTQiLXxKBhPrP2r1I0z7aWbstWJ9QNCq3ULIvzMAY5vR22nGA==}
     engines: {node: '>=18'}
 
+  '@unabandoned/debug@5.0.0':
+    resolution: {integrity: sha512-s3o5U4w5PQ0godUoNc7BujQxHVc1Qg4+SiC6ExDJm+eYYaTvadjteW1Fg2nzQnhzMdo4F672rQNWiOOWcUd2Uw==}
+    engines: {node: '>=22.12'}
+    peerDependencies:
+      supports-color: '*'
+    peerDependenciesMeta:
+      supports-color:
+        optional: true
+
   '@unabandoned/escodegen@2.2.1':
     resolution: {integrity: sha512-bVkwZguBkq68Hn0Fh0adLSz3NQkApJKYqs5vj9+Gcb/3/tnBcv6fuhh7X9YJ/HgJT/7Z57DB/Qh67TFBy++ySw==}
     engines: {node: '>=22.12'}
@@ -778,10 +790,18 @@ packages:
     resolution: {integrity: sha512-I4P3IzTgIm0CdyGQE80f+BLNKah96WLfOO3H0g7ap3sFOR5sE5gsz8bHMxta+1uwVp+SsQBljycsi+Q7aPSsRg==}
     engines: {node: '>=0.8.x'}
 
+  '@unabandoned/http-errors@3.0.0':
+    resolution: {integrity: sha512-lW6ay2Y4V+wIdmBd/Sr0py9REjUOa0byiZOndZbASaOTab8G01u9kFWMBdh18Gdj2iH8ZWzv1QaDEcLX37n8RQ==}
+    engines: {node: '>=22.12'}
+
   '@unabandoned/jsonstream@1.4.4':
     resolution: {integrity: sha512-jfeXAsPR7BRYGAnZIFlXggWueBnaeZHEF+3CEp1hJnNJp2sEENYSxR36PXkNpOLw36k4YpRfPqGgwbNE9fg+RQ==}
     engines: {node: '>=22.12'}
     hasBin: true
+
+  '@unabandoned/mime-types@4.0.0':
+    resolution: {integrity: sha512-6UEniDUBOx3F0SH9SimDxlWGLKZzvo4U6Z/210ToTkIO+fj6kZPoezd0MO9smk5vTcwHaBA8a5ZqYDPfE2vxfQ==}
+    engines: {node: '>=22.12'}
 
   '@unabandoned/readable-stream@4.9.0':
     resolution: {integrity: sha512-2pATFqNfUCc4eVSLoZWXZ0jjjOz/47WgrmlYnWCpEtC8MUY1sGGnrWeqq2rDlO9sJExILWNsSjX9U6maTd9L0A==}
@@ -1252,9 +1272,11 @@ packages:
 
   concat-stream@1.6.2:
     resolution: {integrity: sha512-27HBghJxjiZtIk3Ycvn/4kbJk/1uZuJFfuPEns6LaEvpvG1f0hTea8lilrouyo9mVc2GWdcEZ8OLoGmSADlrCw==}
+    engines: {'0': node >= 0.8}
 
   concat-stream@2.0.0:
     resolution: {integrity: sha512-MWufYdFw53ccGjCA+Ol7XJYpAlW6/prSMzuPOTRnJGcGzuhLn4Scrz7qf6o8bROZ514ltazcIFJZevcfbo0x7A==}
+    engines: {'0': node >= 6.0}
 
   consola@2.15.3:
     resolution: {integrity: sha512-9vAdYbHj6x2fLKC4+oPH0kFzY/orMZyG2Aj+kNylHxKGJ/Ed4dpNyAQYwJOdqO4zdM7XpVHmyejQDcQHrnuXbw==}
@@ -1413,23 +1435,6 @@ packages:
   dayjs@1.11.23:
     resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
 
-  debug@2.6.9:
-    resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
-
-  debug@4.4.3:
-    resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
-    engines: {node: '>=6.0'}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
-
   decamelize-keys@1.1.1:
     resolution: {integrity: sha512-WiPxgEirIV0/eIOMcnFBA3/IJZAZqKnwAwWyvvdi4lsr1WCN22nhdf/3db3DoZcUjTV2SqfzIwNyp6y2xs3nmg==}
     engines: {node: '>=0.10.0'}
@@ -1473,10 +1478,6 @@ packages:
   depd@1.1.2:
     resolution: {integrity: sha512-7emPTl6Dpo6JRXOXjLRxck+FlLRX5847cLKEn00PLAgc3g2hTZZgr+e4c2v6QpSmLeFP3n5yUo7ft6avBK/5jQ==}
     engines: {node: '>= 0.6'}
-
-  depd@2.0.0:
-    resolution: {integrity: sha512-g7nH6P6dyDioJogAAGprGpCtVImJhpPk/roCzdb3fIh61/s/nPsfR6onyMwkCAR/OlC3yBC0lESvUoQEAssIrw==}
-    engines: {node: '>= 0.8'}
 
   detect-indent@6.1.0:
     resolution: {integrity: sha512-reYkTUJAZb9gUuZ2RvVCNhVHdg62RHnJ7WJl8ftMi4diZ6NWlciOzQN88pUhSELEwflJht4oQDv0F0BMlwaYtA==}
@@ -1994,14 +1995,6 @@ packages:
   html-escaper@2.0.2:
     resolution: {integrity: sha512-H2iMtd0I4Mt5eYiapRdIDjp+XzelXQ0tFE4JS7YFwFevXXMmOp9myNrUvCg0D6ws8iqkRPBfKHgbwig1SmlLfg==}
 
-  http-errors@1.7.2:
-    resolution: {integrity: sha512-uUQBt3H/cSIVfch6i1EuPNy/YsRSOUBXTVfZ+yR7Zjez3qjBz6i9+i4zjNaoqcoFVI4lQJ5plg63TvGfRSDCRg==}
-    engines: {node: '>= 0.6'}
-
-  http-errors@2.0.1:
-    resolution: {integrity: sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==}
-    engines: {node: '>= 0.8'}
-
   http-proxy-agent@4.0.1:
     resolution: {integrity: sha512-k0zdNgqWTGA6aeIRVpvfVob4fL52dTfaehylg0Y4UvSySvOq/Y+BOyPrgpUrA7HylqvU8vIZGsRuXmspskV0Tg==}
     engines: {node: '>= 6'}
@@ -2050,9 +2043,6 @@ packages:
   inflight@1.0.6:
     resolution: {integrity: sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==}
     deprecated: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-
-  inherits@2.0.3:
-    resolution: {integrity: sha512-x00IRNXNy63jwGkJmzPigoySHbaqpNuzKbBOmzK+g2OdZpQ9w+sxCN+VSB3ja7IAge2OP2qpfxTjeNcyjmW1uw==}
 
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
@@ -2395,6 +2385,7 @@ packages:
 
   jsonparse@1.3.1:
     resolution: {integrity: sha512-POQXvpdL69+CluYsillJ7SUhKvytYjW9vG/GKpnf+xP8UWgYEM/RaMzHHofbALDiKbbP1W8UEYmgGl39WkPZsg==}
+    engines: {'0': node >= 0.2.0}
 
   jstransformer@1.0.0:
     resolution: {integrity: sha512-C9YK3Rf8q6VAPDCCU9fnqo3mAfOH6vUGnMcP4AQAYIEpWtfGLpwOTmZ+igtdK5y+VvI2n3CyYSzy4Qh34eq24A==}
@@ -2535,21 +2526,9 @@ packages:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
 
-  mime-db@1.52.0:
-    resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
-    engines: {node: '>= 0.6'}
-
   mime-db@1.54.0:
     resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
     engines: {node: '>= 0.6'}
-
-  mime-types@2.1.35:
-    resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
-    engines: {node: '>= 0.6'}
-
-  mime-types@3.0.2:
-    resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==}
-    engines: {node: '>=18'}
 
   mime@2.6.0:
     resolution: {integrity: sha512-USPkMeET31rOMiarsBNIHZKLGgvKc/LrjofAnBlOttf5ajRvqiRA8QsenbcooctK6d6Ts6aqZXBA+XbkKthiQg==}
@@ -2653,9 +2632,6 @@ packages:
 
   moment@2.31.0:
     resolution: {integrity: sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==}
-
-  ms@2.0.0:
-    resolution: {integrity: sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==}
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
@@ -3216,9 +3192,6 @@ packages:
   setprototypeof@1.1.1:
     resolution: {integrity: sha512-JvdAWfbXeIGaZ9cILp38HntZSFSo3mWg6xGcJJsd+d4aRMOqauag1C63dJfDw7OaMYwEbHMOxEZ1lqVRYP2OAw==}
 
-  setprototypeof@1.2.0:
-    resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
-
   sha.js@2.4.12:
     resolution: {integrity: sha512-8LzC5+bvI45BjpfXU8V5fdU2mfeKiQe1D1gIMn7XUlF3OTUrpdJpPPH4EMAnF0DsHHdSZqCdSss5qCmJKuiO3w==}
     engines: {node: '>= 0.10'}
@@ -3331,10 +3304,6 @@ packages:
   statuses@1.5.0:
     resolution: {integrity: sha512-OpZ3zP+jT1PI7I8nemJX4AKmAX070ZkYPVWV/AaKTJl+tXCTGyVdC1a4SL8RUQYEwk/f34ZX8UTykN68FwrqAA==}
     engines: {node: '>= 0.6'}
-
-  statuses@2.0.2:
-    resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
-    engines: {node: '>= 0.8'}
 
   statuses@3.0.0:
     resolution: {integrity: sha512-JkSC3LHLaIe5/XmQPeeZV97aROrV/pOdoGtkvpeMXooPEWJ6v1dKKHbThwNeg+DsgQlXnywNF3K3Hrze+NH60A==}
@@ -3475,14 +3444,6 @@ packages:
   to-regex-range@5.0.1:
     resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
     engines: {node: '>=8.0'}
-
-  toidentifier@1.0.0:
-    resolution: {integrity: sha512-yaOH/Pk/VEhBWWTlhI+qXxDFXlejDGcQipMlyxda9nthulaxLZUNcUqFxokp0vcYnvteJln5FNQDRrxj3YcbVw==}
-    engines: {node: '>=0.6'}
-
-  toidentifier@1.0.1:
-    resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
-    engines: {node: '>=0.6'}
 
   token-stream@1.0.0:
     resolution: {integrity: sha512-VSsyNPPW74RpHwR8Fc21uubwHY7wMDeJLys2IX5zJNih+OnAnaifKHo+1LHT7DAdloQ7apeaaWg8l7qnf/TnEg==}
@@ -3907,7 +3868,7 @@ snapshots:
   '@angular-devkit/core@13.0.2(chokidar@3.5.3)':
     dependencies:
       ajv: 8.6.3
-      ajv-formats: 2.1.1
+      ajv-formats: 2.1.1(ajv@8.6.3)
       fast-json-stable-stringify: 2.1.0
       magic-string: 0.25.7
       rxjs: 6.6.7
@@ -3918,7 +3879,7 @@ snapshots:
   '@angular-devkit/core@13.3.6(chokidar@3.5.3)':
     dependencies:
       ajv: 8.9.0
-      ajv-formats: 2.1.1
+      ajv-formats: 2.1.1(ajv@8.9.0)
       fast-json-stable-stringify: 2.1.0
       magic-string: 0.25.7
       rxjs: 6.6.7
@@ -3978,7 +3939,7 @@ snapshots:
       '@babel/types': 7.29.20
       '@jridgewell/remapping': 2.3.5
       convert-source-map: 2.0.0
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       gensync: 1.0.0-beta.2
       json5: 2.2.3
       semver: 6.3.2
@@ -4130,7 +4091,7 @@ snapshots:
       '@babel/parser': 7.29.21
       '@babel/template': 7.29.17
       '@babel/types': 7.29.20
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
     transitivePeerDependencies:
       - supports-color
 
@@ -4153,7 +4114,7 @@ snapshots:
   '@eslint/eslintrc@1.4.1(supports-color@8.1.1)':
     dependencies:
       ajv: 6.15.1
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       espree: 9.6.1
       globals: 13.24.0
       ignore: 5.3.2
@@ -4167,7 +4128,7 @@ snapshots:
   '@humanwhocodes/config-array@0.9.5(supports-color@8.1.1)':
     dependencies:
       '@humanwhocodes/object-schema': 1.2.1
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       minimatch: 3.1.5
     transitivePeerDependencies:
       - supports-color
@@ -4367,7 +4328,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@nestjs/cli@8.2.8(uglify-js@3.19.3)':
+  '@nestjs/cli@8.2.8':
     dependencies:
       '@angular-devkit/core': 13.3.6(chokidar@3.5.3)
       '@angular-devkit/schematics': 13.3.6(chokidar@3.5.3)
@@ -4377,7 +4338,7 @@ snapshots:
       chokidar: 3.5.3
       cli-table3: 0.6.2
       commander: 4.1.1
-      fork-ts-checker-webpack-plugin: 7.2.11(typescript@4.7.4)(webpack@5.114.4(uglify-js@3.19.3))
+      fork-ts-checker-webpack-plugin: 7.2.11(typescript@4.7.4)(webpack@5.114.4)
       inquirer: 7.3.3
       node-emoji: 1.11.0
       ora: 5.4.1
@@ -4389,7 +4350,7 @@ snapshots:
       tsconfig-paths: 3.14.1
       tsconfig-paths-webpack-plugin: 3.5.2
       typescript: 4.7.4
-      webpack: 5.114.4(uglify-js@3.19.3)
+      webpack: 5.114.4
       webpack-node-externals: 3.0.0
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -4411,9 +4372,9 @@ snapshots:
       - vue-template-compiler
       - webpack-cli
 
-  '@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)':
+  '@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)':
     dependencies:
-      axios: 0.24.0(debug@4.4.3(supports-color@8.1.1))
+      axios: 0.24.0
       iterare: 1.2.1
       reflect-metadata: 0.1.13
       rxjs: 7.5.1
@@ -4425,9 +4386,9 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@nestjs/core@8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)':
+  '@nestjs/core@8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)':
     dependencies:
-      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       '@nuxtjs/opencollective': 0.3.2
       fast-safe-stringify: 2.1.1
       iterare: 1.2.1
@@ -4438,14 +4399,14 @@ snapshots:
       tslib: 2.3.1
       uuid: 8.3.2
     optionalDependencies:
-      '@nestjs/platform-express': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)
+      '@nestjs/platform-express': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)
     transitivePeerDependencies:
       - encoding
 
-  '@nestjs/platform-express@8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)':
+  '@nestjs/platform-express@8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)':
     dependencies:
-      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
-      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       body-parser: 1.19.0(supports-color@8.1.1)
       cors: 2.8.5
       express: 4.17.1(supports-color@8.1.1)
@@ -4454,10 +4415,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@nestjs/schedule@1.0.2(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)':
+  '@nestjs/schedule@1.0.2(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)':
     dependencies:
-      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
-      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       cron: 1.7.2
       reflect-metadata: 0.1.13
       uuid: 8.3.2
@@ -4484,26 +4445,26 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@nestjs/testing@8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(@nestjs/platform-express@8.2.4)':
+  '@nestjs/testing@8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(@nestjs/platform-express@8.2.4)':
     dependencies:
       optional: 0.1.4
-      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
-      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       tslib: 2.3.1
     optionalDependencies:
-      '@nestjs/platform-express': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)
+      '@nestjs/platform-express': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(supports-color@8.1.1)
 
-  '@nestjs/throttler@2.0.0(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)':
+  '@nestjs/throttler@2.0.0(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)':
     dependencies:
-      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
-      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       md5: 2.3.0
       reflect-metadata: 0.1.13
 
-  '@nestjs/typeorm@8.1.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)(typeorm@0.3.31(better-sqlite3@13.2.0)(pg@8.7.1)(supports-color@8.1.1)(ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4)))':
+  '@nestjs/typeorm@8.1.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/core@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)(typeorm@0.3.31(better-sqlite3@13.2.0)(pg@8.7.1)(supports-color@8.1.1)(ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4)))':
     dependencies:
-      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1)
-      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(debug@4.4.3(supports-color@8.1.1))(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/common': 8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1)
+      '@nestjs/core': 8.2.4(@nestjs/common@8.2.4(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.13)(rxjs@7.5.1))(@nestjs/platform-express@8.2.4)(reflect-metadata@0.1.13)(rxjs@7.5.1)
       reflect-metadata: 0.1.13
       rxjs: 7.5.1
       typeorm: 0.3.31(better-sqlite3@13.2.0)(pg@8.7.1)(supports-color@8.1.1)(ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4))
@@ -4690,7 +4651,7 @@ snapshots:
       '@typescript-eslint/parser': 5.9.0(eslint@8.5.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@4.5.4)
       '@typescript-eslint/scope-manager': 5.9.0
       '@typescript-eslint/type-utils': 5.9.0(eslint@8.5.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@4.5.4)
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       eslint: 8.5.0(supports-color@8.1.1)
       functional-red-black-tree: 1.0.1
       ignore: 5.3.2
@@ -4720,7 +4681,7 @@ snapshots:
       '@typescript-eslint/scope-manager': 5.9.0
       '@typescript-eslint/types': 5.9.0
       '@typescript-eslint/typescript-estree': 5.9.0(supports-color@8.1.1)(typescript@4.5.4)
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       eslint: 8.5.0(supports-color@8.1.1)
     optionalDependencies:
       typescript: 4.5.4
@@ -4735,7 +4696,7 @@ snapshots:
   '@typescript-eslint/type-utils@5.9.0(eslint@8.5.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@4.5.4)':
     dependencies:
       '@typescript-eslint/experimental-utils': 5.9.0(eslint@8.5.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@4.5.4)
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       eslint: 8.5.0(supports-color@8.1.1)
       tsutils: 3.21.0(typescript@4.5.4)
     optionalDependencies:
@@ -4749,7 +4710,7 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 5.9.0
       '@typescript-eslint/visitor-keys': 5.9.0
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       globby: 11.1.0
       is-glob: 4.0.3
       semver: 7.8.6
@@ -4768,6 +4729,12 @@ snapshots:
 
   '@unabandoned/color-convert@3.3.0': {}
 
+  '@unabandoned/debug@5.0.0(supports-color@8.1.1)':
+    dependencies:
+      ms: 2.1.3
+    optionalDependencies:
+      supports-color: 8.1.1
+
   '@unabandoned/escodegen@2.2.1':
     dependencies:
       estraverse: 5.3.0
@@ -4777,9 +4744,17 @@ snapshots:
 
   '@unabandoned/events@3.3.8': {}
 
+  '@unabandoned/http-errors@3.0.0':
+    dependencies:
+      statuses: 3.0.0
+
   '@unabandoned/jsonstream@1.4.4':
     dependencies:
       jsonparse: 1.3.1
+
+  '@unabandoned/mime-types@4.0.0':
+    dependencies:
+      mime-db: 1.54.0
 
   '@unabandoned/readable-stream@4.9.0':
     dependencies:
@@ -4789,13 +4764,13 @@ snapshots:
 
   '@unabandoned/send@2.1.0(supports-color@8.1.1)':
     dependencies:
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       encodeurl: 3.0.1
       escape-html: 1.0.3
       etag: 2.0.0
       fresh: 3.0.0
-      http-errors: 2.0.1
-      mime-types: 3.0.2
+      http-errors: '@unabandoned/http-errors@3.0.0'
+      mime-types: '@unabandoned/mime-types@4.0.0'
       ms: 2.1.3
       on-finished: 2.4.2
       range-parser: 2.0.0
@@ -4896,7 +4871,7 @@ snapshots:
 
   accepts@1.3.9:
     dependencies:
-      mime-types: 2.1.35
+      mime-types: '@unabandoned/mime-types@4.0.0'
       negotiator: 0.6.5
 
   acorn-globals@6.0.0:
@@ -4922,12 +4897,16 @@ snapshots:
 
   agent-base@6.0.2(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
     transitivePeerDependencies:
       - supports-color
 
-  ajv-formats@2.1.1:
-    dependencies:
+  ajv-formats@2.1.1(ajv@8.6.3):
+    optionalDependencies:
+      ajv: 8.6.3
+
+  ajv-formats@2.1.1(ajv@8.9.0):
+    optionalDependencies:
       ajv: 8.9.0
 
   ajv-formats@3.0.1(ajv@8.20.0):
@@ -5032,9 +5011,9 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  axios@0.24.0(debug@4.4.3(supports-color@8.1.1)):
+  axios@0.24.0:
     dependencies:
-      follow-redirects: 1.16.3(debug@4.4.3(supports-color@8.1.1))
+      follow-redirects: 1.16.3
     transitivePeerDependencies:
       - debug
 
@@ -5118,9 +5097,9 @@ snapshots:
     dependencies:
       bytes: 3.1.0
       content-type: 1.0.5
-      debug: 2.6.9(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       depd: 1.1.2
-      http-errors: 1.7.2
+      http-errors: '@unabandoned/http-errors@3.0.0'
       iconv-lite: 0.4.24
       on-finished: 2.3.0
       qs: 6.7.0
@@ -5312,7 +5291,7 @@ snapshots:
       accepts: 1.3.9
       bytes: 3.0.0
       compressible: 2.0.18
-      debug: 2.6.9(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       on-headers: 1.0.2
       safe-buffer: 5.1.2
       vary: 1.1.2
@@ -5522,18 +5501,6 @@ snapshots:
 
   dayjs@1.11.23: {}
 
-  debug@2.6.9(supports-color@8.1.1):
-    dependencies:
-      ms: 2.0.0
-    optionalDependencies:
-      supports-color: 8.1.1
-
-  debug@4.4.3(supports-color@8.1.1):
-    dependencies:
-      ms: 2.1.3
-    optionalDependencies:
-      supports-color: 8.1.1
-
   decamelize-keys@1.1.1:
     dependencies:
       decamelize: 1.2.0
@@ -5564,8 +5531,6 @@ snapshots:
   delayed-stream@1.0.0: {}
 
   depd@1.1.2: {}
-
-  depd@2.0.0: {}
 
   detect-indent@6.1.0: {}
 
@@ -5710,7 +5675,7 @@ snapshots:
       ajv: 6.15.1
       chalk: 4.1.2
       cross-spawn: 7.1.2
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       doctrine: 3.0.0
       enquirer: 2.4.1
       escape-string-regexp: 4.0.0
@@ -5814,7 +5779,7 @@ snapshots:
       content-type: 1.0.5
       cookie: 0.4.0
       cookie-signature: 1.0.6
-      debug: 2.6.9(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       depd: 1.1.2
       encodeurl: 1.0.4
       escape-html: 1.0.3
@@ -5888,7 +5853,7 @@ snapshots:
 
   finalhandler@1.1.2(supports-color@8.1.1):
     dependencies:
-      debug: 2.6.9(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       encodeurl: 1.0.4
       escape-html: 1.0.3
       on-finished: 2.3.0
@@ -5924,9 +5889,7 @@ snapshots:
 
   flatted@3.6.1: {}
 
-  follow-redirects@1.16.3(debug@4.4.3(supports-color@8.1.1)):
-    optionalDependencies:
-      debug: 4.4.3(supports-color@8.1.1)
+  follow-redirects@1.16.3: {}
 
   for-each@0.3.5:
     dependencies:
@@ -5937,7 +5900,7 @@ snapshots:
       cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
-  fork-ts-checker-webpack-plugin@7.2.11(typescript@4.7.4)(webpack@5.114.4(uglify-js@3.19.3)):
+  fork-ts-checker-webpack-plugin@7.2.11(typescript@4.7.4)(webpack@5.114.4):
     dependencies:
       '@babel/code-frame': 7.29.20
       chalk: 4.1.2
@@ -5951,7 +5914,7 @@ snapshots:
       semver: 7.8.6
       tapable: 2.3.6
       typescript: 4.7.4
-      webpack: 5.114.4(uglify-js@3.19.3)
+      webpack: 5.114.4
 
   form-data@3.0.6:
     dependencies:
@@ -5959,7 +5922,7 @@ snapshots:
       combined-stream: 1.0.8
       es-set-tostringtag: 2.1.0
       hasown: 2.0.4
-      mime-types: 2.1.35
+      mime-types: '@unabandoned/mime-types@4.0.0'
 
   form-data@4.0.7:
     dependencies:
@@ -5967,7 +5930,7 @@ snapshots:
       combined-stream: 1.0.8
       es-set-tostringtag: 2.1.0
       hasown: 2.0.4
-      mime-types: 2.1.35
+      mime-types: '@unabandoned/mime-types@4.0.0'
 
   formidable@1.2.6: {}
 
@@ -6143,34 +6106,18 @@ snapshots:
 
   html-escaper@2.0.2: {}
 
-  http-errors@1.7.2:
-    dependencies:
-      depd: 1.1.2
-      inherits: 2.0.3
-      setprototypeof: 1.1.1
-      statuses: 1.5.0
-      toidentifier: 1.0.0
-
-  http-errors@2.0.1:
-    dependencies:
-      depd: 2.0.0
-      inherits: 2.0.4
-      setprototypeof: 1.2.0
-      statuses: 2.0.2
-      toidentifier: 1.0.1
-
   http-proxy-agent@4.0.1(supports-color@8.1.1):
     dependencies:
       '@tootallnate/once': 1.1.2
       agent-base: 6.0.2(supports-color@8.1.1)
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
     transitivePeerDependencies:
       - supports-color
 
   https-proxy-agent@5.0.1(supports-color@8.1.1):
     dependencies:
       agent-base: 6.0.2(supports-color@8.1.1)
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
     transitivePeerDependencies:
       - supports-color
 
@@ -6204,8 +6151,6 @@ snapshots:
     dependencies:
       once: 1.4.0
       wrappy: 1.0.2
-
-  inherits@2.0.3: {}
 
   inherits@2.0.4: {}
 
@@ -6334,7 +6279,7 @@ snapshots:
 
   istanbul-lib-source-maps@4.0.1(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       istanbul-lib-coverage: 3.2.2
       source-map: 0.6.1
     transitivePeerDependencies:
@@ -6926,17 +6871,7 @@ snapshots:
       braces: 3.0.3
       picomatch: 2.3.2
 
-  mime-db@1.52.0: {}
-
   mime-db@1.54.0: {}
-
-  mime-types@2.1.35:
-    dependencies:
-      mime-db: 1.52.0
-
-  mime-types@3.0.2:
-    dependencies:
-      mime-db: 1.54.0
 
   mime@2.6.0: {}
 
@@ -6962,14 +6897,12 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.16.2(uglify-js@3.19.3)(webpack@5.114.4(uglify-js@3.19.3)):
+  minimizer-webpack-plugin@5.16.2(webpack@5.114.4):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(webpack@5.114.4(uglify-js@3.19.3))
+      schema-utils: 4.8.7(webpack@5.114.4)
       terser: 5.51.4
-      webpack: 5.114.4(uglify-js@3.19.3)
-    optionalDependencies:
-      uglify-js: 3.19.3
+      webpack: 5.114.4
 
   minipass@7.1.3: {}
 
@@ -6984,8 +6917,6 @@ snapshots:
       moment: 2.31.0
 
   moment@2.31.0: {}
-
-  ms@2.0.0: {}
 
   ms@2.1.3: {}
 
@@ -7371,7 +7302,7 @@ snapshots:
   raw-body@2.4.0:
     dependencies:
       bytes: 3.1.0
-      http-errors: 1.7.2
+      http-errors: '@unabandoned/http-errors@3.0.0'
       iconv-lite: 0.4.24
       unpipe: 1.0.0
 
@@ -7484,14 +7415,14 @@ snapshots:
       ajv: 6.15.1
       ajv-keywords: 3.5.2(ajv@6.15.1)
 
-  schema-utils@4.8.7(webpack@5.114.4(uglify-js@3.19.3)):
+  schema-utils@4.8.7(webpack@5.114.4):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.114.4(uglify-js@3.19.3)
+      webpack: 5.114.4
 
   semver@5.7.3: {}
 
@@ -7509,8 +7440,6 @@ snapshots:
       has-property-descriptors: 1.0.2
 
   setprototypeof@1.1.1: {}
-
-  setprototypeof@1.2.0: {}
 
   sha.js@2.4.12:
     dependencies:
@@ -7634,8 +7563,6 @@ snapshots:
 
   statuses@1.5.0: {}
 
-  statuses@2.0.2: {}
-
   statuses@3.0.0: {}
 
   streamsearch@0.1.2: {}
@@ -7683,7 +7610,7 @@ snapshots:
     dependencies:
       component-emitter: 1.3.1
       cookiejar: 2.1.4
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       fast-safe-stringify: 2.1.1
       form-data: 3.0.6
       formidable: 1.2.6
@@ -7778,10 +7705,6 @@ snapshots:
     dependencies:
       is-number: 7.0.0
 
-  toidentifier@1.0.0: {}
-
-  toidentifier@1.0.1: {}
-
   token-stream@1.0.0: {}
 
   tough-cookie@4.1.4:
@@ -7818,14 +7741,14 @@ snapshots:
       '@types/jest': 27.0.2
       babel-jest: 27.5.1(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1)
 
-  ts-loader@9.2.6(typescript@4.5.4)(webpack@5.114.4(uglify-js@3.19.3)):
+  ts-loader@9.2.6(typescript@4.5.4)(webpack@5.114.4):
     dependencies:
       chalk: 4.1.2
       enhanced-resolve: 5.27.3
       micromatch: 4.0.8
       semver: 7.8.6
       typescript: 4.5.4
-      webpack: 5.114.4(uglify-js@3.19.3)
+      webpack: 5.114.4
 
   ts-node@10.4.0(@types/node@16.11.19)(typescript@4.5.4):
     dependencies:
@@ -7894,7 +7817,7 @@ snapshots:
   type-is@1.6.18:
     dependencies:
       media-typer: 0.3.0
-      mime-types: 2.1.35
+      mime-types: '@unabandoned/mime-types@4.0.0'
 
   typed-array-buffer@1.0.3:
     dependencies:
@@ -7915,7 +7838,7 @@ snapshots:
       app-root-path: 3.1.0
       buffer: '@unabandoned/buffer@6.0.9'
       dayjs: 1.11.23
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: '@unabandoned/debug@5.0.0(supports-color@8.1.1)'
       dedent: 1.7.2
       dotenv: 16.6.1
       glob: 10.5.0
@@ -8016,7 +7939,7 @@ snapshots:
 
   webpack-sources@3.8.1: {}
 
-  webpack@5.114.4(uglify-js@3.19.3):
+  webpack@5.114.4:
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -8029,8 +7952,8 @@ snapshots:
       events: '@unabandoned/events@3.3.8'
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.2(uglify-js@3.19.3)(webpack@5.114.4(uglify-js@3.19.3))
-      schema-utils: 4.8.7(webpack@5.114.4(uglify-js@3.19.3))
+      minimizer-webpack-plugin: 5.16.2(webpack@5.114.4)
+      schema-utils: 4.8.7(webpack@5.114.4)
       tapable: 2.3.6
       watchpack: 2.8.1
       webpack-sources: 3.8.1
