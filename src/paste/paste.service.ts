@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Paste } from './entities/paste.entity';
+import { Paste } from './entities/paste.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { LessThanOrEqual, Repository } from 'typeorm';
 import { Interval } from '@nestjs/schedule';
-import { config } from '../config';
+import { config } from '../config.js';
 
 @Injectable()
 export class PasteService {
@@ -11,18 +11,18 @@ export class PasteService {
 
   constructor(
     @InjectRepository(Paste)
-    private pasteRepository: Repository<Paste>
+    private pasteRepository: Repository<Paste>,
   ) {}
 
   create(content: string) {
-    return this.pasteRepository.save({ content });
+    return this.pasteRepository.save({ content, createdAt: new Date() });
   }
 
   findOne(id: string) {
     return this.pasteRepository.findOneBy({ id });
   }
 
-  remove(id: string): Promise<any> {
+  remove(id: string) {
     return this.pasteRepository.delete(id);
   }
 
@@ -30,11 +30,8 @@ export class PasteService {
   async removeOutdated() {
     this.logger.log('Starting cleanup job');
 
-    const { affected } = await this.pasteRepository
-      .createQueryBuilder()
-      .delete()
-      .where('createdAt <= :currentDate', { currentDate: Date.now() - config.get('millisBeforeOutdated') }) // TODO: config
-      .execute();
+    const oldestAllowed = new Date(Date.now() - config.get('millisBeforeOutdated'));
+    const { affected } = await this.pasteRepository.delete({ createdAt: LessThanOrEqual(oldestAllowed) });
 
     this.logger.log(`Cleanup job done. Deleted ${affected ?? 0} pastes.`);
   }

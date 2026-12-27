@@ -14,21 +14,27 @@ Use it online : [snut.thomasset.co](https://snut.thomasset.co/)
 ### Installation
 
 ```shell
-docker run -d --restart unless-stopped -v $(pwd)/db:/app/db -e DATABASE_PATH=/app/db/db.sqlite -p 3000:3000 --name snut corentinth/snut:nightly
+docker compose up -d --build
 ```
+
+This builds the image from this repository, serves it on port 3000 and keeps the database in `./db`.
 
 ### Configuration
 
-| ENV variable       | Default value | Format                                        | Description                                                                           |
-| ------------------ | ------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |
-| NODE_ENV           | development   | production, development, test                 | The application environment.                                                          |
-| PORT               | 3000          | port                                          | The port to bind.                                                                     |
-| MS_BEFORE_OUTDATED | 3600000       | Number                                        | The duration in ms before an entry is outdated.                                       |
-| CHECK_OUTDATED_MS  | 10000         | Number                                        | The interval in ms to check for outdated.                                             |
-| DB_TYPE            | sqlite        | sqlite, mysql, postgres, cockroachdb, mariadb | The database type                                                                     |
-| DB_PATH            | ./db.sqlite   | String                                        | Sqlite database path.                                                                 |
-| THROTTLE_TTL       | 1800000       | Number                                        | Timeframe for which requests are checked/remembered.                                  |
-| THROTTLE_LIMIT     | 100           | Number                                        | Max number of connections during windowMs milliseconds before sending a 429 response. |
+| ENV variable       | Default value        | Format                                        | Description                                                                                       |
+| ------------------ | -------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| NODE_ENV           | development          | production, development, test                 | The application environment.                                                                      |
+| PORT               | 3000                 | port                                          | The port to bind.                                                                                 |
+| MS_BEFORE_OUTDATED | 3600000              | Number                                        | The duration in ms before an entry is outdated.                                                   |
+| CHECK_OUTDATED_MS  | 10000                | Number                                        | The interval in ms to check for outdated.                                                         |
+| DATABASE_TYPE      | sqlite               | sqlite, mysql, postgres, cockroachdb, mariadb | The database type                                                                                 |
+| DATABASE_PATH      | ./db.sqlite          | String                                        | Sqlite database path.                                                                             |
+| DATABASE_URL       | postgres://localhost | String                                        | Database connexion URL.                                                                           |
+| DATABASE_SSL       | true                 | Boolean                                       | Connect to the database URL over SSL (certificates are not verified).                             |
+| THROTTLE_TTL       | 1800000              | Number                                        | Timeframe in ms for which requests are checked/remembered.                                        |
+| THROTTLE_LIMIT     | 100                  | Number                                        | Max number of connections per route and client during THROTTLE_TTL before sending a 429 response. |
+
+This table is generated with `pnpm doc:generateConfig`.
 
 ## Contribute
 
@@ -37,10 +43,12 @@ docker run -d --restart unless-stopped -v $(pwd)/db:/app/db -e DATABASE_PATH=/ap
 To contribute to this project, first clone this repo
 
 ```bash
-git clone git@github.com:CorentinTh/snut.git
+git clone https://github.com/TheTechNetwork/snut-Pastebin.git
 ```
 
 ### Installation
+
+You need Node.js 22.22 or newer (24 is what the Docker image uses) and [pnpm](https://pnpm.io/installation).
 
 ```bash
 pnpm i
@@ -57,7 +65,14 @@ pnpm dev
 
 ```bash
 # unit tests
-pnpm  test
+pnpm test
+
+# end-to-end tests
+pnpm test:e2e
+
+# types and lint
+pnpm typecheck
+pnpm lint
 ```
 
 ## Credits

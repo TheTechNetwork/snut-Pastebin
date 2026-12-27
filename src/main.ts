@@ -1,40 +1,15 @@
-import { ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { NestExpressApplication } from '@nestjs/platform-express';
-import compression from 'compression';
-import helmet from 'helmet';
-import { join } from 'path';
-import { AppModule } from './app.module';
-import { config } from './config';
-import { formatDuration } from './shared/duration';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { AppModule } from './app.module.js';
+import { setupApp } from './app.setup.js';
+import { config } from './config.js';
 
-async function main() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  app.use(
-    helmet({
-      contentSecurityPolicy: {
-        useDefaults: true,
-        directives: { 'object-src': ["'self'"] },
-      },
-    }),
-  );
-  app.use(compression());
+// toString() masks the values marked as sensitive, such as the database URL.
+new Logger('Config').log(config.toString());
 
-  app.useStaticAssets(join(__dirname, '../node_modules/spectre.css/dist'));
-  app.useStaticAssets(join(__dirname, '..', 'public'));
-  app.setBaseViewsDir(join(__dirname, '..', 'views'));
-  app.setViewEngine('pug');
+setupApp(app);
 
-  app.useGlobalPipes(new ValidationPipe());
-
-  app.use((_, res, next) => {
-    res.locals.version = 'v' + config.get('version');
-    res.locals.ttl = formatDuration(config.get('millisBeforeOutdated'));
-    next();
-  });
-
-  await app.listen(config.get('port'));
-}
-
-main();
+await app.listen(config.get('port'));

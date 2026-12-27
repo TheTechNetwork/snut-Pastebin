@@ -1,7 +1,10 @@
-import { config as dotenv } from 'dotenv';
 import convict from 'convict';
+import { config as dotenv } from 'dotenv';
+import { createRequire } from 'node:module';
 
-dotenv();
+dotenv({ quiet: true });
+
+const { version } = createRequire(import.meta.url)('../package.json') as { version: string };
 
 export const schema = {
   env: {
@@ -20,7 +23,7 @@ export const schema = {
   version: {
     doc: 'The app version.',
     format: String,
-    default: process.env.npm_package_version,
+    default: version,
   },
   millisBeforeOutdated: {
     doc: 'The duration in ms before an entry is outdated.',
@@ -52,17 +55,24 @@ export const schema = {
       format: String,
       default: 'postgres://localhost',
       env: 'DATABASE_URL',
+      sensitive: true,
+    },
+    ssl: {
+      doc: 'Connect to the database URL over SSL (certificates are not verified).',
+      format: Boolean,
+      default: true,
+      env: 'DATABASE_SSL',
     },
   },
   throttle: {
     ttl: {
-      doc: 'Timeframe for which requests are checked/remembered.',
+      doc: 'Timeframe in ms for which requests are checked/remembered.',
       format: Number,
       default: 30 * 60 * 1000,
       env: 'THROTTLE_TTL',
     },
     limit: {
-      doc: 'Max number of connections during windowMs milliseconds before sending a 429 response.',
+      doc: 'Max number of connections per route and client during THROTTLE_TTL before sending a 429 response.',
       format: Number,
       default: 100,
       env: 'THROTTLE_LIMIT',
@@ -73,7 +83,5 @@ export const schema = {
 const config = convict(schema);
 
 config.validate({ allowed: 'strict' });
-
-console.log(config.getProperties());
 
 export { config };
