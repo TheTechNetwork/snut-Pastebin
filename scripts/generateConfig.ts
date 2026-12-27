@@ -1,37 +1,25 @@
-import { SchemaObj } from 'convict';
-import { schema } from '../src/config';
+import type { SchemaObj } from 'convict';
+import { schema } from '../src/config.ts';
 
-function parse(config) {
-  const recursiveParse = (conf, acc: any[]) => {
-    Object.values(conf).forEach((value: SchemaObj | { [k: string]: SchemaObj }) => {
-      if (value.doc && value.default) {
-        acc.push(value);
-      } else {
-        recursiveParse(value, acc);
-      }
-    });
-  };
+type Node = SchemaObj | { [key: string]: Node };
 
-  const acc = [];
-
-  recursiveParse(config, acc);
-  return acc;
+function isSetting(node: Node): node is SchemaObj {
+  return 'default' in node;
 }
 
-const flatSchema = parse(schema).filter((item) => item.env);
+function flatten(node: Node): SchemaObj[] {
+  return isSetting(node) ? [node] : Object.values(node).flatMap(flatten);
+}
 
-const rowsMd = flatSchema
-  .map((item) => {
-    const format = typeof item.format === 'function' ? item.format?.name ?? '' : Array.isArray(item.format) ? item.format.join(', ') : item.format;
+function describeFormat({ format }: SchemaObj): string {
+  if (typeof format === 'function') {
+    return format.name;
+  }
+  return Array.isArray(format) ? format.join(', ') : (format as string);
+}
 
-    return `|${item.env}|${item.default}|${format}|${item.doc}|`;
-  })
-  .join('\n');
+const rows = flatten(schema as Node)
+  .filter(({ env }) => env)
+  .map((setting) => `| ${setting.env} | ${setting.default} | ${describeFormat(setting)} | ${setting.doc} |`);
 
-const md = `
-|ENV variable|Default value|Format|Description|
-|---|---|---|---|
-${rowsMd}
-`;
-
-console.log(md);
+console.log(['| ENV variable | Default value | Format | Description |', '| --- | --- | --- | --- |', ...rows].join('\n'));

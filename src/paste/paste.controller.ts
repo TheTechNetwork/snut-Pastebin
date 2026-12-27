@@ -1,8 +1,8 @@
-import { Body, Controller, Get, NotFoundException, Param, Post, Query, Render, Req, Res, UseFilters, UseGuards } from '@nestjs/common';
-import { ThrottlerGuard } from '@nestjs/throttler';
-import { NotFoundFilter } from '../filters/not-found.filter';
-import { CreatePasteDto } from './dto/paste.dto';
-import { PasteService } from './paste.service';
+import { Body, Controller, Get, NotFoundException, Param, Post, Query, Render, Req, Res, UseFilters } from '@nestjs/common';
+import type { Request, Response } from 'express';
+import { NotFoundFilter } from '../filters/not-found.filter.js';
+import { CreatePasteDto } from './dto/paste.dto.js';
+import { PasteService } from './paste.service.js';
 
 @Controller()
 export class PasteController {
@@ -13,8 +13,7 @@ export class PasteController {
   root() {}
 
   @Post('create')
-  @UseGuards(ThrottlerGuard)
-  async create(@Body() { content }: CreatePasteDto, @Res() res) {
+  async create(@Body() { content }: CreatePasteDto, @Res() res: Response) {
     const { id } = await this.pasteService.create(content);
     return res.redirect(`/p/${id}?created=true`);
   }
@@ -22,8 +21,7 @@ export class PasteController {
   @Get('p/:id')
   @Render('view')
   @UseFilters(new NotFoundFilter())
-  @UseGuards(ThrottlerGuard)
-  async findOne(@Param('id') id: string, @Query() query, @Req() req, @Res() res) {
+  async findOne(@Param('id') id: string, @Query() query: Request['query'], @Req() req: Request, @Res() res: Response) {
     const paste = await this.pasteService.findOne(id);
     const isJustCreated = 'created' in query;
     const url = `${req.protocol}://${req.get('Host')}${req.originalUrl.split('?')[0]}`;

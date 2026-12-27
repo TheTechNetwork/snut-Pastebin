@@ -1,5 +1,5 @@
-import { ArgumentsHost, Catch, ExceptionFilter, NotFoundException } from '@nestjs/common';
-import { Response } from 'express';
+import { type ArgumentsHost, Catch, type ExceptionFilter, NotFoundException } from '@nestjs/common';
+import type { Response } from 'express';
 
 @Catch(NotFoundException)
 export class NotFoundFilter implements ExceptionFilter {

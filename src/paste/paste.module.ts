@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { PasteController } from './paste.controller';
-import { Paste } from './entities/paste.entity';
-import { PasteService } from './paste.service';
+import { PasteController } from './paste.controller.js';
+import { Paste } from './entities/paste.entity.js';
+import { PasteService } from './paste.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({

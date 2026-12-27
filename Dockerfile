@@ -1,20 +1,19 @@
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
-RUN npm install -g pnpm
-RUN apk add --update python3 make g++ sqlite && rm -rf /var/cache/apk/*
+RUN npm install -g pnpm@12.31.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm i --frozen-lockfile
-RUN pnpm build
+RUN pnpm build && pnpm prune --prod
 
-FROM node:22-alpine as production
+FROM node:24-alpine AS production
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 WORKDIR /app
-RUN apk add --update sqlite && rm -rf /var/cache/apk/*
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/package*.json ./
+COPY --from=build /app/package.json ./
 COPY --from=build /app/views ./views
 COPY --from=build /app/public ./public
 EXPOSE 3000
-CMD ["npm", "start"]
+CMD ["node", "dist/main.js"]

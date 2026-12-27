@@ -10,7 +10,7 @@ function formatDuration(ms: number) {
   const remainingMinutes = minutes % 60;
   const remainingSeconds = seconds % 60;
 
-  const parts = [];
+  const parts: string[] = [];
 
   if (days > 0) {
     parts.push(`${days} day${days !== 1 ? 's' : ''}`);
